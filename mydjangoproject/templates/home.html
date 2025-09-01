@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce Home</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}" />
+  </head>
+  <body>
+    <!-- Include Navbar -->
+    {% include "navbar.html" %}
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div>
+        <h1>Welcome To ShopX</h1>
+        <p>Your One-Stop Online Shopping Destination</p>
+        <button>Shop Now</button>
+      </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="products">
+      <h2>Featured Products</h2>
+      <div class="product-grid">
+        <div class="product">
+          <img
+            src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f"
+            alt="Product 1"
+          />
+          <h3>Smart Watch</h3>
+          <p>₹2,999</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="product">
+          <img
+            src="https://images.unsplash.com/photo-1512499617640-c2f999098f4b"
+            alt="Product 2"
+          />
+          <h3>Headphones</h3>
+          <p>₹1,499</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="product">
+          <img
+            src="https://images.unsplash.com/photo-1580894894513-7067c6d879d2"
+            alt="Product 3"
+          />
+          <h3>Sports Shoes</h3>
+          <p>₹3,499</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="product">
+          <img
+            src="https://images.unsplash.com/photo-1618354691373-5fc9d2932d1e"
+            alt="Product 4"
+          />
+          <h3>Backpack</h3>
+          <p>₹999</p>
+          <button>Add To Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <h1>Calculator</h1>
+    <form action="/calculator" method="post">
+      {% csrf_token %}
+      <input type="text" name="txt1" placeholder="Enter first number" />
+      <input type="text" name="txt2" placeholder="Enter second number" />
+      <button type="submit">Calculate</button>
+    </form>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 ShopX. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
